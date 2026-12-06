@@ -1,0 +1,1 @@
+(()=>{try{let t=localStorage.getItem('ct-theme')||'system';document.documentElement.dataset.theme=t;document.documentElement.dataset.sidebar=localStorage.getItem('ct-sidebar')||'open'}catch{}})();

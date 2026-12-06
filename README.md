@@ -4,6 +4,8 @@
 
 **Versão inicial: v2.0.0-rc.1**
 
+**Acesse:** [CareerTrack online](https://careertrack-matheuscybersec.onrender.com) — demonstração acadêmica em Render Free/Supabase Free. O primeiro acesso após inatividade pode levar cerca de um minuto. Utilize registros fictícios durante a avaliação.
+
 Organize candidaturas profissionais, acompanhe oportunidades e visualize indicadores sem misturar dados entre contas. Projeto de portfólio e estudo acadêmico com Flask e PostgreSQL.
 
 ![Candidaturas com registros fictícios](docs/images/applications-light.png)
@@ -103,10 +105,10 @@ Notas/salários não possuem cifragem de campo; não há promessa de banco/disco
 ## Roadmap
 
 - Implementado: núcleo de candidaturas, indicadores, temas, isolamento e testes locais.
-- Próximos passos: refinamentos por avaliação humana, capacidade e recuperação no ambiente hospedado, TLS/OAuth e revisão operacional.
-- Hospedagem pública/deploy, importação de dados pessoais e integrações adicionais não estão incluídos nesta distribuição de demonstração.
+- Escopo funcional congelado para a entrega acadêmica; avaliação humana e verificação operacional da hospedagem seguem documentadas.
+- Hospedagem acadêmica disponível no endereço acima; não há importação de dados pessoais ou novas integrações nesta entrega.
 
-Há configuração WSGI e CI para revisão; não existe URL de produção ou deploy automático. Consulte [operações](docs/operations.md). A documentação acadêmica descreve o que foi realmente construído, sem inventar avaliações: [contexto acadêmico](docs/academic.md).
+A hospedagem usa WSGI/Gunicorn, PostgreSQL com TLS e sessões persistidas no banco. Deploys são manuais. Health checks e controles anônimos foram verificados; login pessoal e jornadas autenticadas são etapas distintas da homologação. Consulte [operações](docs/operations.md). A documentação acadêmica descreve o que foi realmente construído, sem inventar avaliações: [contexto acadêmico](docs/academic.md).
 
 ## Licença
 

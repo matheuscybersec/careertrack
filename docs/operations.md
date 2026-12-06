@@ -34,3 +34,9 @@ Use apenas Web Service Free, sem disco, sem banco Render, sem cartão/add-ons. C
 Após deploy, verificar live/ready, HTTP→HTTPS, cookies Secure/HttpOnly/SameSite, CSP/CSRF, login/logout pessoal, CRUD/filtros/dashboard/CSV, isolamento A/B e persistência após restart. Apenas registros fictícios; nunca criar um bypass de autenticação para testar produção. Se indisponibilidade/segredo/custo surgir, interromper e manter diagnóstico sanitizado.
 
 Fontes: [Render Free](https://render.com/docs/free), [TLS](https://render.com/docs/tls), [segredos](https://render.com/docs/configure-environment-variables), [porta privada do processo](https://render.com/docs/web-services#port-binding). Backup/restore17 com massa sintética foi homologado separadamente; a CLI deste repositório mantém suas guardas locais. Operação de backup real, custódia externa/retention/RPO/RTO continuam responsabilidades do operador.
+
+## Estado da demonstração — 06/12/2026
+
+URL efetiva: https://careertrack-matheuscybersec.onrender.com. Web Service Free, Virginia, workspace Hobby sem cartão e sem cobranças pendentes na criação. `/health/live` e `/health/ready` retornaram200, HTTP redirecionou301 a HTTPS, HSTS/CSP/nosniff/no-store presentes; origem externa/sem CSRF recusada403, rota privada anônima401. Cookie de início OAuth com Secure/HttpOnly/SameSite=Lax. Header X-Forwarded-Proto forjado não removeu HSTS no ingresso HTTPS.
+
+Callback público exato configurado, preservando o callback local. Primeiro login pessoal em produção e homologação autenticada (CRUD/dashboard/filtros/CSV/duas contas/restart/logout/logs) ainda em andamento; não inferir aprovação dessas jornadas a partir dos health checks. Evidências locais anteriores de364testes/89,97% continuam tendo escopo local;8testes pertinentes foram executados na adaptação da distribuição, sem repetir suíte/benchmarks/recuperação.

@@ -108,7 +108,7 @@ Notas/salários não possuem cifragem de campo; não há promessa de banco/disco
 - Escopo funcional congelado para a entrega acadêmica; avaliação humana e verificação operacional da hospedagem seguem documentadas.
 - Hospedagem acadêmica disponível no endereço acima; não há importação de dados pessoais ou novas integrações nesta entrega.
 
-A hospedagem usa WSGI/Gunicorn, PostgreSQL com TLS e sessões persistidas no banco. Deploys são manuais. Health checks e controles anônimos foram verificados; login pessoal e jornadas autenticadas são etapas distintas da homologação. Consulte [operações](docs/operations.md). A documentação acadêmica descreve o que foi realmente construído, sem inventar avaliações: [contexto acadêmico](docs/academic.md).
+A hospedagem usa WSGI/Gunicorn, PostgreSQL com TLS e sessões persistidas no banco. Deploys são manuais. Health checks, login/logout pessoal, CRUD, dashboard, filtros, CSV e persistência após reinicialização foram verificados com registros fictícios. O teste pela interface com duas contas reais permanece pendente; o isolamento SQL A/B foi homologado separadamente. Consulte [operações](docs/operations.md). A documentação acadêmica descreve o que foi realmente construído, sem inventar avaliações: [contexto acadêmico](docs/academic.md).
 
 ## Licença
 

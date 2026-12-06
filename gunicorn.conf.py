@@ -7,7 +7,9 @@ workers = 2
 threads = 2
 worker_class = "gthread"
 timeout = 45
-accesslog = None
+accesslog = "/dev/null"
+# If the host overrides the destination, never format URLs, queries or headers.
+access_log_format = "%(m)s %(s)s"
 errorlog = "-"
 capture_output = False
 preload_app = False

@@ -21,7 +21,7 @@ Use apenas Web Service Free, sem disco, sem banco Render, sem cartão/add-ons. C
 
 - Repositório sanitizado, branch `main`; Python pela `.python-version` (último patch3.12).
 - Build: `pip install -r requirements-production.txt && pip install . --no-deps`.
-- Start: `gunicorn -c gunicorn.conf.py wsgi:app`.
+- Start: `gunicorn -c gunicorn.conf.py --access-logfile /dev/null --access-logformat '%(m)s %(s)s' wsgi:app`.
 - Health check: `/health/ready`; desativar auto deploy durante homologação.
 - `CAREERTRACK_ENV=production`, `CAREERTRACK_AUTH_ENABLED=1`.
 - URLs distintas runtime/session no Session Pooler5432, com usuário de papel e sufixo do projeto; `sslmode=verify-full` e `sslrootcert=/etc/secrets/supabase-ca.crt`.
@@ -40,3 +40,5 @@ Fontes: [Render Free](https://render.com/docs/free), [TLS](https://render.com/do
 URL efetiva: https://careertrack-matheuscybersec.onrender.com. Web Service Free, Virginia, workspace Hobby sem cartão e sem cobranças pendentes na criação. `/health/live` e `/health/ready` retornaram200, HTTP redirecionou301 a HTTPS, HSTS/CSP/nosniff/no-store presentes; origem externa/sem CSRF recusada403, rota privada anônima401. Cookie de início OAuth com Secure/HttpOnly/SameSite=Lax. Header X-Forwarded-Proto forjado não removeu HSTS no ingresso HTTPS.
 
 Callback público exato configurado, preservando o callback local. Primeiro login pessoal em produção e homologação autenticada (CRUD/dashboard/filtros/CSV/duas contas/restart/logout/logs) ainda em andamento; não inferir aprovação dessas jornadas a partir dos health checks. Evidências locais anteriores de364testes/89,97% continuam tendo escopo local;8testes pertinentes foram executados na adaptação da distribuição, sem repetir suíte/benchmarks/recuperação.
+
+Access logs do host foram identificados na homologação e fechados explicitamente via arquivo/comando Gunicorn. O formato defensivo inclui somente método/status, sem URL/query/cookies/headers. Um restart pode reutilizar o comando do deploy anterior: para aplicar mudança de Start Command, realizar novo deploy e conferir o comando efetivo nos logs.

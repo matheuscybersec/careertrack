@@ -12,9 +12,14 @@ url = os.environ.get("CAREERTRACK_MIGRATION_URL")
 if not url or sa.engine.make_url(url).drivername != "postgresql+psycopg":
     raise RuntimeError("Configure CAREERTRACK_MIGRATION_URL para PostgreSQL.")
 
+version_schema = os.environ.get("CAREERTRACK_ALEMBIC_VERSION_SCHEMA", "public")
+if version_schema not in {"public", "careertrack_meta"}:
+    raise RuntimeError("Schema de versão não permitido.")
+
 if context.is_offline_mode():
     context.configure(
         url=url,
+        version_table_schema=version_schema,
         target_metadata=[Base.metadata, SecurityBase.metadata],
         literal_binds=True,
         include_schemas=True,
@@ -27,6 +32,7 @@ else:
     with engine.connect() as connection:
         context.configure(
             connection=connection,
+            version_table_schema=version_schema,
             target_metadata=[Base.metadata, SecurityBase.metadata],
             include_schemas=True,
             compare_type=True,

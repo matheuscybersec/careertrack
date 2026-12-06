@@ -21,7 +21,10 @@ DOMAIN_TABLES = (
 )
 
 
-def grant_roles(connection):
+def grant_roles(connection, version_schema="public"):
+    if version_schema not in {"public", "careertrack_meta"}:
+        raise ValueError("Schema de versão não permitido.")
+
     def sql(statement):
         connection.execute(sa.text(statement))
 
@@ -45,7 +48,7 @@ def grant_roles(connection):
     sql("GRANT INSERT ON careertrack.applications TO ct_importer")
     sql("GRANT SELECT ON ALL TABLES IN SCHEMA careertrack TO ct_backup")
     sql("GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA careertrack TO ct_restore")
-    sql("GRANT SELECT ON public.alembic_version TO ct_backup,ct_restore")
+    sql(f"GRANT SELECT ON {version_schema}.alembic_version TO ct_backup,ct_restore")
     sql("GRANT SELECT,DELETE ON careertrack.app_users TO ct_privacy_admin")
     sql("GRANT SELECT ON careertrack.deletion_requests TO ct_privacy_admin")
     sql(

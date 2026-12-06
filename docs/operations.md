@@ -1,6 +1,6 @@
 # Operações e preparação de hospedagem
 
-Desenvolvimento local usa o runner privado do README. Não executar servidor Flask de desenvolvimento na Internet. Sem deploy automático ou URL pública nesta distribuição.
+Desenvolvimento local usa o runner privado do README. Não executar servidor Flask de desenvolvimento na Internet. Implantação acadêmica usa o procedimento abaixo; a URL só será registrada após verificação efetiva.
 
 Preparação futura: wsgi:app exige CAREERTRACK_ENV=production/AUTH_ENABLED=1 e configuração protegida. Gunicorn27, sem preload/access query logs; cookie Secure/HSTS somente HTTPS. Build de produção: instalar requirements-production.txt e pacote local. Não instalar ferramentas QA/pgserver no web hospedado. Antes de iniciar produção, resolver todas as pendências abaixo.
 
@@ -10,7 +10,27 @@ Preparação futura: wsgi:app exige CAREERTRACK_ENV=production/AUTH_ENABLED=1 e 
 - Ingress/proxy trust explícito para HTTPS; não usar wildcard de forwarded IPs sem garantia de ingresso único. Revisar logs da plataforma para não armazenar query do callback.
 - Backup cifrado externo/ledger/restore e rollback ensaiados antes de migração; CLI atual continua sintética, sem desativar suas guardas.
 - Cotas e faturamento verificados antes de contratar host. Render/Supabase Free são candidatos condicionais; não constituem garantia de disponibilidade/custo ou backup.
-- CI proposta em .github/workflows usa permissões mínimas e actions fixadas; não exige secrets remotos e testa DB descartável. Rever quotas/ativação antes do primeiro push. Não foi executada no GitHub nesta preparação.
+- CI proposta em .github/workflows usa permissões mínimas e actions fixadas; não exige secrets remotos e testa DB descartável. Rever quotas/ativação antes do primeiro push. A execução inicial da distribuição pública foi verificada no GitHub; evidências locais e CI não substituem homologação hospedada.
 - Testes pós-deploy: live/ready/TLS/cookies, login/logout pessoal, A/B/RLS, versão/CRUD, indicadores/exportação, restart/cold start/logs e limites com dados sintéticos. Sem apagar conta real.
 
 Endpoints: /health/live não expõe dados; /health/ready valida conexão e roles. Falha deve bloquear tráfego; readiness local não prova acesso TLS remoto. Rollback de código compatível primeiro; não usar downgrade destrutivo de ledger/sessões. Publicação e implantação são decisões separadas.
+
+## Implantação acadêmica no Render Free
+
+Use apenas Web Service Free, sem disco, sem banco Render, sem cartão/add-ons. Confirme também plano/cotas do workspace e ausência de cobrança automática. Ao exceder cotas sem método de pagamento, o Render pode suspender o serviço/build. O Free dorme após inatividade e não oferece SLA; abra a aplicação antes da avaliação.
+
+- Repositório sanitizado, branch `main`; Python pela `.python-version` (último patch3.12).
+- Build: `pip install -r requirements-production.txt && pip install . --no-deps`.
+- Start: `gunicorn -c gunicorn.conf.py wsgi:app`.
+- Health check: `/health/ready`; desativar auto deploy durante homologação.
+- `CAREERTRACK_ENV=production`, `CAREERTRACK_AUTH_ENABLED=1`.
+- URLs distintas runtime/session no Session Pooler5432, com usuário de papel e sufixo do projeto; `sslmode=verify-full` e `sslrootcert=/etc/secrets/supabase-ca.crt`.
+- CA como Secret File `supabase-ca.crt`. Não enviar postgres/migrator/importer/backup/restore/privacy, chave de backup ou configuração administrativa ao web.
+- Secret key e Fernet novos, estáveis entre releases, somente no ambiente privado Render; issuer/JWKS/audience/ES256/publishable do próprio projeto Auth.
+- Callback exato `https://HOST_CONFIRMADO/auth/callback`; adicionar redirect no Supabase preservando `http://127.0.0.1:5000/auth/callback`. Não mudar GitHub Client Secret/signing keys.
+- `CAREERTRACK_PROXY_IPS` deve refletir o ingress confiável. Render não expõe diretamente a porta do processo à Internet. Se usar wildcard em um serviço acessível somente por esse ingress, registrar essa condição e testar HTTPS/headers; não aplicar a servidores expostos diretamente.
+- Access logs Gunicorn permanecem desligados; revisar também logs da plataforma antes de OAuth. Nunca copiar URLs de callback, tokens/cookies ou variáveis privadas a relatórios.
+
+Após deploy, verificar live/ready, HTTP→HTTPS, cookies Secure/HttpOnly/SameSite, CSP/CSRF, login/logout pessoal, CRUD/filtros/dashboard/CSV, isolamento A/B e persistência após restart. Apenas registros fictícios; nunca criar um bypass de autenticação para testar produção. Se indisponibilidade/segredo/custo surgir, interromper e manter diagnóstico sanitizado.
+
+Fontes: [Render Free](https://render.com/docs/free), [TLS](https://render.com/docs/tls), [segredos](https://render.com/docs/configure-environment-variables), [porta privada do processo](https://render.com/docs/web-services#port-binding). Backup/restore17 com massa sintética foi homologado separadamente; a CLI deste repositório mantém suas guardas locais. Operação de backup real, custódia externa/retention/RPO/RTO continuam responsabilidades do operador.

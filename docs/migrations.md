@@ -23,3 +23,11 @@ Após configurar uma URL LOCAL própria de migração no processo offline:
 Operador deve reaplicar careertrack.roles.grant_roles usando sua conexão de manutenção. Não colocar URL de migração no web. Confirmar head0006, ENABLE/FORCE nas seis tabelas e grants reais. PostgreSQL não comprova JWT: identidade verificada vem do back-end, nunca de campo owner no browser.
 
 Downgrades com vínculos/sessões/ledger podem ser recusados para preservar dados. Preferir rollback de código compatível; DB recovery exige backup e ledger mais recente. Nenhum comando deste guia autoriza migração remota ou pessoal. [Operações](operations.md), [recuperação](recovery.md).
+
+## PostgreSQL gerenciado
+
+Alembic aceita `CAREERTRACK_ALEMBIC_VERSION_SCHEMA=careertrack_meta` no processo offline; o padrão local continua `public`. O schema de metadata deve existir e pertencer ao migrator. Reaplicar `grant_roles(connection, version_schema="careertrack_meta")`. O web não recebe essa credencial nem executa migrações ao iniciar. Revisões0001–0006 permanecem inalteradas; não repetir migrações já aplicadas.
+
+Em ambientes gerenciados, executar REVOKEs como proprietário dos schemas privados; não conceder BYPASSRLS/admin aos consumidores para contornar incompatibilidades. Revogar schema/tabelas/sequências/funções de PUBLIC e papéis de APIs automáticas, sem alterar os schemas gerenciados do provedor.
+
+Funções futuras exigem CREATE e REVOKE explícito de EXECUTE de PUBLIC/papéis indevidos na MESMA transação, antes do COMMIT. REVOKE de default ACL por schema não elimina o default global de EXECUTE. Conceder execução apenas à capacidade aprovada e validar ACL; não alterar defaults globais silenciosamente nem editar revisões anteriores.
